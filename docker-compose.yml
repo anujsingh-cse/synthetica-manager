@@ -1,0 +1,24 @@
+services:
+  container-manager:
+    build:
+      context: ./container-manager
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - //var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    restart: unless-stopped
+
+  log-parser:
+    build:
+      context: ./log-parser
+      dockerfile: Dockerfile
+    environment:
+      - GO_MANAGER_URL=http://container-manager:8080
+      - ORCHESTRATOR_URL=http://orchestrator:9000
+      - CONTAINER_ID=${CONTAINER_ID:-none}
+    depends_on:
+      - container-manager
+    restart: "no"

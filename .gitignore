@@ -1,0 +1,21 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Node/Next.js dashboard
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+
+# Go / Rust binaries and caches
+container-manager/synthetica.exe
+log-parser/target/
+Cargo.lock
+
+# Environment secrets and temp files
+.env
+.env.local
+.DS_Store
+*.log
+tmp/
